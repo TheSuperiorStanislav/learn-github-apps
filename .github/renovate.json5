@@ -120,7 +120,7 @@
         "* 16-23 * * MON"
       ],
       // https://docs.renovatebot.com/configuration-options/#rangestrategy
-      rangeStrategy: "pin",
+      rangeStrategy: "bump",
     },
     {
       groupName: "GitHub Actions dependencies",
