@@ -3,7 +3,7 @@
   // https://marketplace.visualstudio.com/items?itemName=BlueGlassBlock.better-json5
   // ext install BlueGlassBlock.better-json5
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  enabled: false,
+  enabled: true,
 
   // https://docs.renovatebot.com/config-overview/#extends
   extends: [
@@ -81,15 +81,6 @@
     automerge: false,
   },
 
-  // https://docs.renovatebot.com/configuration-options/#ignoredeps
-  ignoreDeps: [
-    // Do not update python version in `pyproject.toml`
-    // Because of `rangeStrategy: "pin"` will
-    // pin it to the latest actual minor version, which does not seem
-    // helpful for our workflows
-    "python",
-  ],
-
   // https://docs.renovatebot.com/configuration-options/#packagerules
   // Schedules docs
   // https://docs.renovatebot.com/configuration-options/#schedule
@@ -112,6 +103,23 @@
       // so lock file maintenance won't update any version of direct dependencies.
       // It should be in sync with
       // https://docs.astral.sh/uv/reference/settings/#add-bounds
+      rangeStrategy: "pin",
+    },
+    {
+      groupName: "Python",
+      groupSlug: "python-version",
+      description: "Update python",
+      automerge: false,
+      matchFileNames: [
+        "pyproject.toml",
+        "uv.lock",
+      ],
+      "matchPackageNames": ["/python/"],
+      schedule: [
+        // https://crontab.guru/#*_16-23_*_*_MON
+        "* 16-23 * * MON"
+      ],
+      // https://docs.renovatebot.com/configuration-options/#rangestrategy
       rangeStrategy: "pin",
     },
     {
