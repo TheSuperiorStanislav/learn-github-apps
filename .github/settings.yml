@@ -252,5 +252,5 @@ autolinks:
 pr_workflow_type: devops
 
 chained_codeowners:
-  - [sowecthal]
   - [TheSuperiorStanislav]
+  - [sowecthal]
