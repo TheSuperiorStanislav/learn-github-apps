@@ -250,3 +250,7 @@ autolinks:
     url_template: https://saritasa.atlassian.net/browse/SA3P-<num>
 
 pr_workflow_type: python
+
+chained_codeowners:
+  - [sowecthal]
+  - [TheSuperiorStanislav]
